@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>School Club Information</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <script type="module" src="https://pyscript.net/releases/2024.1.1/core.js"></script>
+  <link rel="stylesheet" href="https://pyscript.net/releases/2024.1.1/core.css">
+
+  <style>
+    body {
+        background: linear-gradient(135deg, #e3f2fd 0%, #90caf9 100%);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .container {
+        background-color: white;
+        max-width: 500px;
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0, 70, 150, 0.15);
+        border: 2px solid #e3f2fd;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+    }
+
+    h1 {
+        grid-column: span 2;
+        color: #0d47a1;
+        font-weight: 700;
+        margin-bottom: 20px;
+        font-size: 1.8rem;
+    }
+
+    select {
+        grid-column: span 2;
+        background-color: #f1f8ff;
+        border: 2px solid #e1f5fe;
+        padding: 12px;
+        border-radius: 10px;
+        outline: none;
+        transition: all 0.3s ease;
+        color: #0d47a1;
+        width: 100%;
+    }
+
+    button {
+        grid-column: span 2;
+        background: linear-gradient(to right, #1565c0, #42a5f5);
+        border: none;
+        padding: 15px;
+        color: white;
+        font-weight: bold;
+        border-radius: 10px;
+        margin-top: 10px;
+        font-size: 1rem;
+        transition: transform 0.2s;
+    }
+
+    button:hover {
+        transform: scale(1.02);
+        box-shadow: 0 5px 15px rgba(21, 101, 192, 0.3);
+    }
+
+    #result {
+        grid-column: span 2;
+        margin-top: 20px;
+        background-color: #e3f2fd;
+        color: #0d47a1;
+        padding: 20px;
+        border-radius: 10px;
+        border-left: 5px solid #1565c0;
+        font-family: monospace;
+        white-space: pre-wrap;
+    }
+
+    #result:empty {
+        display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1 class="text-center">School Club Information</h1>
+
+    <select id="clubSelect">
+      <option value="">Select a club...</option>
+      <option value="Chess Club">Chess Club</option>
+      <option value="Science Club">Science Club</option>
+      <option value="Music Club">Music Club</option>
+    </select>
+
+    <button type="button" onclick="showClubInfo()">Show Club Info</button>
+    <p id="result"></p>
+  </div>
+
+  <script>
+    const clubs = {
+      "Chess Club": {
+        "Category": "Academic",
+        "Description": "A club for chess enthusiasts of all skill levels.",
+        "Meeting Time": "Every Wednesday 3:30-5:00 PM",
+        "Location": "Room 405",
+        "Moderator": "Mr. Santos",
+        "Members": 20
+      },
+      "Science Club": {
+        "Category": "Academic",
+        "Description": "Exploring experiments, research, and science fairs.",
+        "Meeting Time": "Every Friday 4:00-5:30 PM",
+        "Location": "Lab 201",
+        "Moderator": "Ms. Cruz",
+        "Members": 25
+      },
+      "Music Club": {
+        "Category": "Arts",
+        "Description": "For students who love singing, playing instruments, and performing.",
+        "Meeting Time": "Every Monday 3:00-4:30 PM",
+        "Location": "Music Room",
+        "Moderator": "Mr. Reyes",
+        "Members": 30
+      }
+    };
+
+    function showClubInfo() {
+      const clubName = document.getElementById("clubSelect").value;
+      const resultBox = document.getElementById("result");
+
+      if (clubName && clubs[clubName]) {
+        const info = clubs[clubName];
+        resultBox.textContent =
+          `Club Name: ${clubName}\n` +
+          `Category: ${info.Category}\n` +
+          `Description: ${info.Description}\n` +
+          `Meeting Time: ${info["Meeting Time"]}\n` +
+          `Location: ${info.Location}\n` +
+          `Moderator: ${info.Moderator}\n` +
+          `Members: ${info.Members}`;
+      } else {
+        resultBox.textContent = "";
+      }
+    }
+  </script>
+</body>
+</html>
